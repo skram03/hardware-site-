@@ -14,7 +14,7 @@ export function Footer() {
               </span>
               <span className="font-heading font-bold text-lg">{STORE_INFO.brandName}</span>
             </div>
-            <p className="text-sm text-steel-400 leading-relaxed mb-4">
+            <p className="text-sm text-white/80 leading-relaxed mb-4">
               {STORE_INFO.tagline}. GST-invoiced bulk tools, structural fasteners, industrial switchgear, and site PPE.
             </p>
             <p className="font-mono text-xs text-ambervolt">{STORE_INFO.hours}</p>

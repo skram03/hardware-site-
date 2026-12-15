@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { QuoteDrawer } from "@/components/sections/QuoteDrawer";
@@ -43,12 +44,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col">
-        <QuoteProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <QuoteDrawer />
-        </QuoteProvider>
+        <SmoothScrollProvider>
+          <QuoteProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <QuoteDrawer />
+          </QuoteProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

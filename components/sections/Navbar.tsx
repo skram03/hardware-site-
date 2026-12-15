@@ -53,7 +53,7 @@ export function Navbar() {
             <span className="font-heading font-bold text-base tracking-tight block leading-none">
               {STORE_INFO.brandName}
             </span>
-            <span className="font-mono text-[10px] text-steel-400 tracking-wider uppercase">
+            <span className="font-mono text-[10px] text-white/75 tracking-wider uppercase">
               Hardware & Trade
             </span>
           </div>

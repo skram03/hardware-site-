@@ -88,7 +88,7 @@ export function FastenerCalculator() {
             <h2 className="font-heading font-bold text-lg leading-none">
               Fastener & Anchor Spec Estimator
             </h2>
-            <p className="font-mono text-[11px] text-steel-400 mt-1">
+            <p className="font-mono text-[11px] text-white/75 mt-1">
               Includes 10% site-wastage buffer & matching drill/torque spec
             </p>
           </div>
@@ -102,7 +102,7 @@ export function FastenerCalculator() {
         {/* Controls */}
         <div className="lg:col-span-7 p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-obsidian-border">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-steel-400 mb-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-white/80 mb-2">
               1. Base Substrate Material
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -198,19 +198,19 @@ export function FastenerCalculator() {
 
             <dl className="space-y-2 text-xs border-t border-obsidian-border pt-3">
               <div className="flex justify-between gap-2">
-                <dt className="text-steel-400">Anchor Spec</dt>
+                <dt className="text-white/75">Anchor Spec</dt>
                 <dd className="font-mono text-white text-right">{spec.anchorType}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-steel-400">Drill Bit</dt>
+                <dt className="text-white/75">Drill Bit</dt>
                 <dd className="font-mono text-white text-right">{spec.drillBit}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-steel-400">Tightening Torque</dt>
+                <dt className="text-white/75">Tightening Torque</dt>
                 <dd className="font-mono text-ambervolt text-right">{spec.torqueNm}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-steel-400">Safe Working Load</dt>
+                <dt className="text-white/75">Safe Working Load</dt>
                 <dd className="font-mono text-white text-right">
                   {spec.loadPerPointKn} kN / point
                 </dd>
