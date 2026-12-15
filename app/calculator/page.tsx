@@ -41,9 +41,9 @@ export default function CalculatorPage() {
           tabIndex={0}
           role="region"
           aria-label="Structural Bolt Grade Reference Table"
-          className="overflow-x-auto"
+          className="bolt-table-wrap p-4 sm:p-0"
         >
-          <table className="w-full text-left text-sm border-collapse">
+          <table className="bolt-table w-full text-left text-sm border-collapse">
             <thead className="bg-obsidian text-white font-mono text-xs uppercase">
               <tr>
                 <th className="px-6 py-3">Property Class</th>
@@ -56,9 +56,9 @@ export default function CalculatorPage() {
               {BOLT_GRADE_SPECS.map((row) => (
                 <tr key={row.grade} className="hover:bg-steel-50">
                   <th className="px-6 py-3.5 font-mono font-bold text-obsidian">{row.grade}</th>
-                  <td className="px-6 py-3.5 font-mono text-steel-800">{row.tensile}</td>
-                  <td className="px-6 py-3.5 font-mono text-steel-800">{row.yield}</td>
-                  <td className="px-6 py-3.5 text-steel-600">{row.useCase}</td>
+                  <td data-label="Min Tensile" className="px-6 py-3.5 font-mono text-steel-800">{row.tensile}</td>
+                  <td data-label="Yield Strength" className="px-6 py-3.5 font-mono text-steel-800">{row.yield}</td>
+                  <td data-label="Application" className="px-6 py-3.5 text-steel-600">{row.useCase}</td>
                 </tr>
               ))}
             </tbody>

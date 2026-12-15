@@ -38,3 +38,60 @@ dialog::backdrop {
   background: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(5px);
 }
+
+.bolt-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.bolt-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+@container (width < 600px) {
+  .bolt-table,
+  .bolt-table thead,
+  .bolt-table tbody,
+  .bolt-table tr,
+  .bolt-table th,
+  .bolt-table td {
+    display: block;
+  }
+
+  .bolt-table thead {
+    display: none;
+  }
+
+  .bolt-table tbody tr {
+    margin-block-end: 0.85rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.5rem;
+    background: #FFFFFF;
+    padding: 0.75rem 1rem;
+  }
+
+  .bolt-table tbody th {
+    padding: 0 0 0.5rem 0;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 0.5rem;
+    text-align: left;
+  }
+
+  .bolt-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    text-align: right;
+  }
+
+  .bolt-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+    text-align: left;
+  }
+}

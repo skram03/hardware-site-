@@ -117,7 +117,7 @@ export function HardwareHomeClient() {
                 <p className="font-mono text-xs uppercase tracking-wider text-steel-400">
                   Quick Department Jump
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {CATEGORIES.map((cat) => (
                     <Link
                       key={cat}
