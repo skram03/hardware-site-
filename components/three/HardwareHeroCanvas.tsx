@@ -23,68 +23,68 @@ export function HardwareHeroCanvas() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      45,
+      44,
       container.clientWidth / Math.max(1, container.clientHeight),
       0.1,
       100
     );
-    camera.position.set(0, 0.4, 5.2);
+    camera.position.set(0, 0.35, 5.2);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 1.0);
-    const keyLight = new THREE.DirectionalLight(0xf28c28, 2.2);
-    keyLight.position.set(4, 5, 4);
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.2);
-    rimLight.position.set(-4, -2, 3);
-    scene.add(ambient, keyLight, rimLight);
+    const ambient = new THREE.AmbientLight(0xf8fafc, 1.15);
+    const cobaltLight = new THREE.DirectionalLight(0x3b82f6, 2.4);
+    cobaltLight.position.set(4, 5, 4);
+    const voltRim = new THREE.DirectionalLight(0xf59e0b, 1.5);
+    voltRim.position.set(-4, -2, 3);
+    scene.add(ambient, cobaltLight, voltRim);
 
-    // Precision Hex Bolt + Concentric Industrial Gear Rings
     const assembly = new THREE.Group();
 
+    // Brushed Titanium Hex Head
     const hexHead = new THREE.Mesh(
       new THREE.CylinderGeometry(1.15, 1.15, 0.55, 6),
       new THREE.MeshStandardMaterial({
-        color: 0x0f5c45,
-        metalness: 0.55,
-        roughness: 0.25,
+        color: 0x334155,
+        metalness: 0.78,
+        roughness: 0.24,
       })
     );
     const hexWire = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.CylinderGeometry(1.17, 1.17, 0.56, 6)),
-      new THREE.LineBasicMaterial({ color: 0xf28c28 })
+      new THREE.LineBasicMaterial({ color: 0xf59e0b })
     );
     assembly.add(hexHead, hexWire);
 
+    // Machined Steel Shaft
     const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.45, 0.45, 1.9, 24),
+      new THREE.CylinderGeometry(0.44, 0.44, 1.9, 24),
       new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        metalness: 0.65,
-        roughness: 0.25,
+        color: 0xe2e8f0,
+        metalness: 0.85,
+        roughness: 0.2,
       })
     );
     shaft.position.y = -1.1;
     assembly.add(shaft);
 
+    // Precision Cobalt Collar Ring
     const gearRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.75, 0.06, 16, 48),
+      new THREE.TorusGeometry(1.75, 0.065, 16, 48),
       new THREE.MeshStandardMaterial({
-        color: 0xf28c28,
-        metalness: 0.7,
-        roughness: 0.2,
+        color: 0x2563eb,
+        metalness: 0.65,
+        roughness: 0.22,
       })
     );
     gearRing.rotation.x = Math.PI / 2.6;
     assembly.add(gearRing);
 
-    // Precision outer wireframe icosahedron
     const cage = new THREE.LineSegments(
       new THREE.WireframeGeometry(new THREE.OctahedronGeometry(2.35, 1)),
-      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.16 })
     );
     assembly.add(cage);
 
@@ -134,9 +134,7 @@ export function HardwareHeroCanvas() {
     };
   }, []);
 
-  if (!webglReady) {
-    return null;
-  }
+  if (!webglReady) return null;
 
   return (
     <div

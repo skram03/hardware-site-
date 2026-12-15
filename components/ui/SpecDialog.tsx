@@ -75,7 +75,7 @@ export function SpecDialog({ product, onClose }: SpecDialogProps) {
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-steel-200 bg-obsidian px-6 py-4 text-white">
             <div>
-              <span className="font-mono text-xs text-ambervolt tracking-wider uppercase">
+              <span className="font-mono text-xs text-volt tracking-wider uppercase">
                 SKU {product.sku} · {product.brand}
               </span>
               <h1 id="spec-dialog-title" className="font-heading text-xl font-bold mt-0.5">
@@ -133,7 +133,7 @@ export function SpecDialog({ product, onClose }: SpecDialogProps) {
                     </span>
                     <span className="text-xs text-steel-600 ml-1">/ {product.unit}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs bg-ambervolt-100 text-ambervolt-700 px-2 py-1 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs bg-volt-light text-volt-dark border border-volt/30 px-2 py-1 rounded">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     {product.bulkDiscountPct}% off on {product.bulkMinQty}+
                   </span>
@@ -158,7 +158,7 @@ export function SpecDialog({ product, onClose }: SpecDialogProps) {
                       addItem(product, qty);
                       setAdded(true);
                     }}
-                    className="flex-1 h-11 inline-flex items-center justify-center gap-2 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-obsidian font-heading font-bold text-sm transition-colors"
+                    className="flex-1 h-11 inline-flex items-center justify-center gap-2 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-white font-heading font-bold text-sm transition-colors"
                   >
                     {added ? (
                       <>

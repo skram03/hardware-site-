@@ -87,7 +87,7 @@ export function QuoteDrawer() {
       <div className="flex flex-col h-full">
         <div className="flex items-center justify-between bg-obsidian text-white px-5 py-4 border-b border-obsidian-border">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ambervolt">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-volt">
               Active RFQ Manifest
             </p>
             <h1 id="quote-drawer-title" className="font-heading font-bold text-lg">
@@ -231,7 +231,7 @@ export function QuoteDrawer() {
               <button
                 type="button"
                 onClick={handleSendWhatsApp}
-                className="flex-1 h-10 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-obsidian font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5"
+                className="flex-1 h-10 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5"
               >
                 <MessageSquare className="w-4 h-4" /> Send on WhatsApp
               </button>

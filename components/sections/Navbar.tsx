@@ -32,28 +32,31 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-obsidian text-white border-b border-obsidian-border">
-      {/* Top trade dispatch bar */}
-      <div className="bg-ambervolt text-obsidian text-xs font-mono font-semibold py-1.5 px-4">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-steel-200 text-obsidian">
+      {/* Slim Gunmetal Dispatch Strip */}
+      <div className="bg-obsidian text-white text-xs font-mono py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span>⚡ {STORE_INFO.dispatchCutoff}</span>
-          <a href={`tel:${STORE_INFO.rawPhone}`} className="inline-flex items-center gap-1 hover:underline">
-            <Phone className="w-3 h-3" /> Trade Desk: {STORE_INFO.phone}
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-volt" aria-hidden="true" />
+            {STORE_INFO.dispatchCutoff}
+          </span>
+          <a href={`tel:${STORE_INFO.rawPhone}`} className="inline-flex items-center gap-1 text-steel-200 hover:text-volt">
+            <Phone className="w-3 h-3 text-volt" /> Trade Desk: {STORE_INFO.phone}
           </a>
         </div>
       </div>
 
-      {/* Main command header */}
+      {/* Crisp White Command Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-          <span className="w-9 h-9 rounded bg-ambervolt text-obsidian flex items-center justify-center font-black">
+          <span className="w-9 h-9 rounded-md bg-obsidian text-volt flex items-center justify-center shadow-sm">
             <Zap className="w-5 h-5" />
           </span>
           <div>
-            <span className="font-heading font-bold text-base tracking-tight block leading-none">
+            <span className="font-heading font-bold text-base tracking-tight text-obsidian block leading-none">
               {STORE_INFO.brandName}
             </span>
-            <span className="font-mono text-[10px] text-white/75 tracking-wider uppercase">
+            <span className="font-mono text-[10px] text-steel-600 tracking-wider uppercase">
               Hardware & Trade
             </span>
           </div>
@@ -71,7 +74,7 @@ export function Navbar() {
               placeholder="Search SKU, Bosch, M12 anchor, MCCB..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 pl-9 pr-3 rounded bg-obsidian-light border border-obsidian-border text-sm text-white placeholder:text-steel-400 focus:outline-none focus:border-ambervolt"
+              className="w-full h-9 pl-9 pr-3 rounded-md bg-steel-50 border border-steel-200 text-sm text-obsidian placeholder:text-steel-400 focus:outline-none focus:border-ambervolt focus:bg-white"
             />
             <Search className="w-4 h-4 text-steel-400 absolute left-3 top-1/2 -translate-y-1/2" />
           </form>
@@ -87,13 +90,13 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium relative transition-colors whitespace-nowrap",
-                  active ? "text-ambervolt" : "text-steel-200 hover:text-white"
+                  "px-3 py-2 text-sm font-semibold relative transition-colors whitespace-nowrap",
+                  active ? "text-ambervolt" : "text-steel-600 hover:text-obsidian"
                 )}
               >
                 {link.label}
                 {active && (
-                  <span className="absolute inset-x-3 bottom-0 h-0.5 bg-ambervolt" aria-hidden="true" />
+                  <span className="absolute inset-x-3 bottom-0 h-0.5 bg-ambervolt rounded-full" aria-hidden="true" />
                 )}
               </Link>
             );
@@ -104,11 +107,11 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex items-center gap-2 h-10 px-3.5 rounded bg-obsidian-surface hover:bg-obsidian-border border border-obsidian-border text-sm font-heading font-semibold transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-3.5 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-white text-sm font-heading font-semibold shadow-sm transition-colors"
           >
-            <ShoppingBag className="w-4 h-4 text-ambervolt" />
+            <ShoppingBag className="w-4 h-4" />
             <span className="hidden sm:inline">Quote List</span>
-            <span className="font-mono text-xs bg-ambervolt text-obsidian font-bold px-1.5 py-0.5 rounded">
+            <span className="font-mono text-xs bg-white/20 text-white font-bold px-1.5 py-0.5 rounded">
               {totalItems}
             </span>
           </button>
@@ -118,7 +121,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded border border-obsidian-border text-steel-200 hover:text-white"
+            className="lg:hidden p-2 rounded-md border border-steel-200 text-obsidian hover:bg-steel-100"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -127,14 +130,14 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-obsidian-border bg-obsidian-light px-4 py-4 space-y-3">
+        <div className="lg:hidden border-t border-steel-200 bg-white px-4 py-4 space-y-3">
           <form onSubmit={handleSearch} className="relative">
             <input
               type="search"
               placeholder="Search SKU or tool..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-9 pr-3 rounded bg-obsidian border border-obsidian-border text-sm text-white"
+              className="w-full h-10 pl-9 pr-3 rounded-md bg-steel-50 border border-steel-200 text-sm text-obsidian"
             />
             <Search className="w-4 h-4 text-steel-400 absolute left-3 top-1/2 -translate-y-1/2" />
           </form>
@@ -148,10 +151,10 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "px-3 py-2.5 rounded text-sm font-medium border",
+                    "px-3 py-2.5 rounded-md text-sm font-semibold border text-center",
                     active
-                      ? "bg-ambervolt text-obsidian border-ambervolt font-bold"
-                      : "border-obsidian-border text-steel-200"
+                      ? "bg-ambervolt text-white border-ambervolt"
+                      : "bg-steel-50 border-steel-200 text-obsidian"
                   )}
                 >
                   {link.label}

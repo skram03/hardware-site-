@@ -274,7 +274,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full min-h-[48px] rounded bg-ambervolt hover:bg-ambervolt-600 disabled:opacity-60 text-obsidian font-heading font-bold text-base inline-flex items-center justify-center gap-2 transition-colors"
+        className="w-full min-h-[48px] rounded-md bg-ambervolt hover:bg-ambervolt-600 disabled:opacity-60 text-white font-heading font-bold text-base inline-flex items-center justify-center gap-2 transition-colors"
       >
         <Send className="w-4 h-4" />
         {status === "submitting" ? "Logging RFQ..." : "Submit Trade Quote Request"}

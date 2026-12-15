@@ -65,7 +65,7 @@ export function FastenerCalculator() {
   const spec = SUBSTRATE_CONFIG[substrate];
   const pointsPerRow = Math.ceil((runMeters * 100) / Math.max(10, spacingCm)) + 1;
   const totalAnchors = pointsPerRow * Math.max(1, rows);
-  const wasteAdjusted = Math.ceil(totalAnchors * 1.1); // 10% site spare margin
+  const wasteAdjusted = Math.ceil(totalAnchors * 1.1);
   const matchedProduct =
     HARDWARE_PRODUCTS.find((p) => p.id === spec.recommendedSkuId) || HARDWARE_PRODUCTS[2];
   const packUnitsNeeded = Math.max(1, Math.ceil(wasteAdjusted / 25));
@@ -78,31 +78,30 @@ export function FastenerCalculator() {
   };
 
   return (
-    <div className="rounded-md border border-obsidian-border bg-obsidian text-white overflow-hidden shadow-xl">
+    <div className="rounded-lg border border-steel-200 bg-obsidian text-white overflow-hidden shadow-xl">
       <div className="px-6 py-4 border-b border-obsidian-border bg-obsidian-light flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded bg-ambervolt text-obsidian flex items-center justify-center">
+          <span className="w-8 h-8 rounded-md bg-ambervolt text-white flex items-center justify-center">
             <Calculator className="w-4 h-4" />
           </span>
           <div>
             <h2 className="font-heading font-bold text-lg leading-none">
               Fastener & Anchor Spec Estimator
             </h2>
-            <p className="font-mono text-[11px] text-white/75 mt-1">
+            <p className="font-mono text-[11px] text-steel-400 mt-1">
               Includes 10% site-wastage buffer & matching drill/torque spec
             </p>
           </div>
         </div>
-        <span className="font-mono text-xs text-ambervolt border border-ambervolt/40 px-2.5 py-1 rounded">
+        <span className="font-mono text-xs text-volt border border-volt/40 bg-volt/10 px-2.5 py-1 rounded">
           LIVE ENGINEERING TOOL
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Controls */}
         <div className="lg:col-span-7 p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-obsidian-border">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-white/80 mb-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-steel-400 mb-2">
               1. Base Substrate Material
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -113,9 +112,9 @@ export function FastenerCalculator() {
                     key={key}
                     type="button"
                     onClick={() => setSubstrate(key)}
-                    className={`px-3.5 py-2.5 rounded text-left text-sm font-medium border transition-colors ${
+                    className={`px-3.5 py-2.5 rounded-md text-left text-sm font-medium border transition-colors ${
                       active
-                        ? "bg-ambervolt text-obsidian border-ambervolt font-bold"
+                        ? "bg-ambervolt text-white border-ambervolt font-bold"
                         : "bg-obsidian-light text-steel-200 border-obsidian-border hover:border-steel-400"
                     }`}
                   >
@@ -138,7 +137,7 @@ export function FastenerCalculator() {
                 max={2000}
                 value={runMeters}
                 onChange={(e) => setRunMeters(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full h-11 px-3 rounded bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
+                className="w-full h-11 px-3 rounded-md bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
               />
             </div>
 
@@ -153,7 +152,7 @@ export function FastenerCalculator() {
                 max={300}
                 value={spacingCm}
                 onChange={(e) => setSpacingCm(Math.max(10, Number(e.target.value) || 10))}
-                className="w-full h-11 px-3 rounded bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
+                className="w-full h-11 px-3 rounded-md bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
               />
             </div>
 
@@ -168,28 +167,27 @@ export function FastenerCalculator() {
                 max={20}
                 value={rows}
                 onChange={(e) => setRows(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full h-11 px-3 rounded bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
+                className="w-full h-11 px-3 rounded-md bg-obsidian-light border border-obsidian-border font-mono text-sm text-white focus:outline-none focus:border-ambervolt"
               />
             </div>
           </div>
         </div>
 
-        {/* Live Output */}
         <div className="lg:col-span-5 p-6 bg-obsidian-light flex flex-col justify-between space-y-5">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-ambervolt mb-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-volt mb-3">
               Recommended Specification
             </p>
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="p-3 rounded bg-obsidian border border-obsidian-border">
+              <div className="p-3 rounded-md bg-obsidian border border-obsidian-border">
                 <p className="font-mono text-[11px] text-steel-400">Net + 10% Buffer</p>
                 <p className="font-mono text-2xl font-bold text-white mt-0.5">
                   {wasteAdjusted} <span className="text-xs font-normal text-steel-400">pcs</span>
                 </p>
               </div>
-              <div className="p-3 rounded bg-obsidian border border-obsidian-border">
+              <div className="p-3 rounded-md bg-obsidian border border-obsidian-border">
                 <p className="font-mono text-[11px] text-steel-400">Boxes Needed</p>
-                <p className="font-mono text-2xl font-bold text-ambervolt mt-0.5">
+                <p className="font-mono text-2xl font-bold text-volt mt-0.5">
                   {packUnitsNeeded}{" "}
                   <span className="text-xs font-normal text-steel-400">packs</span>
                 </p>
@@ -198,19 +196,19 @@ export function FastenerCalculator() {
 
             <dl className="space-y-2 text-xs border-t border-obsidian-border pt-3">
               <div className="flex justify-between gap-2">
-                <dt className="text-white/75">Anchor Spec</dt>
+                <dt className="text-steel-400">Anchor Spec</dt>
                 <dd className="font-mono text-white text-right">{spec.anchorType}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-white/75">Drill Bit</dt>
+                <dt className="text-steel-400">Drill Bit</dt>
                 <dd className="font-mono text-white text-right">{spec.drillBit}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-white/75">Tightening Torque</dt>
-                <dd className="font-mono text-ambervolt text-right">{spec.torqueNm}</dd>
+                <dt className="text-steel-400">Tightening Torque</dt>
+                <dd className="font-mono text-volt text-right">{spec.torqueNm}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-white/75">Safe Working Load</dt>
+                <dt className="text-steel-400">Safe Working Load</dt>
                 <dd className="font-mono text-white text-right">
                   {spec.loadPerPointKn} kN / point
                 </dd>
@@ -221,7 +219,7 @@ export function FastenerCalculator() {
           <button
             type="button"
             onClick={handleAddCalculated}
-            className="w-full h-11 rounded bg-ambervolt hover:bg-ambervolt-600 text-obsidian font-heading font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-11 rounded-md bg-ambervolt hover:bg-ambervolt-600 text-white font-heading font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             {added ? (
               <>

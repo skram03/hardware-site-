@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-8 h-8 rounded bg-ambervolt text-obsidian flex items-center justify-center">
+              <span className="w-8 h-8 rounded bg-ambervolt text-white flex items-center justify-center">
                 <Zap className="w-4 h-4" />
               </span>
               <span className="font-heading font-bold text-lg">{STORE_INFO.brandName}</span>
@@ -17,7 +17,7 @@ export function Footer() {
             <p className="text-sm text-white/80 leading-relaxed mb-4">
               {STORE_INFO.tagline}. GST-invoiced bulk tools, structural fasteners, industrial switchgear, and site PPE.
             </p>
-            <p className="font-mono text-xs text-ambervolt">{STORE_INFO.hours}</p>
+            <p className="font-mono text-xs text-volt">{STORE_INFO.hours}</p>
           </div>
 
           <div>

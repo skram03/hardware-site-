@@ -9,27 +9,32 @@ const config: Config = {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: "#0F5C45",
-          light: "#0B4635",
-          surface: "#156E53",
-          border: "#1E7D60",
+          DEFAULT: "#0F172A", // Gunmetal Slate 900
+          light: "#1E293B",   // Gunmetal Slate 800
+          surface: "#334155", // Gunmetal Slate 700
+          border: "#334155",
         },
         ambervolt: {
-          DEFAULT: "#F28C28",
-          50: "#FFF6EC",
-          100: "#FFE8CF",
-          400: "#F6A552",
-          500: "#F28C28",
-          600: "#D97516",
-          700: "#B85E0C",
+          DEFAULT: "#2563EB", // Precision Cobalt Primary CTA
+          50: "#EFF6FF",
+          100: "#DBEAFE",
+          400: "#60A5FA",
+          500: "#2563EB",
+          600: "#1D4ED8",
+          700: "#1E40AF",
+        },
+        volt: {
+          DEFAULT: "#F59E0B", // Volt Amber Secondary Highlight
+          light: "#FFFBEB",
+          dark: "#B45309",
         },
         steel: {
-          50: "#FFFFFF",
-          100: "#F4F8F6",
-          200: "#DCE7E2",
-          400: "#8AA39B",
-          600: "#476058",
-          800: "#0D3B2E",
+          50: "#F8FAFC",      // Crisp White-Slate Canvas
+          100: "#F1F5F9",
+          200: "#E2E8F0",
+          400: "#94A3B8",
+          600: "#475569",
+          800: "#0F172A",
         },
       },
       fontFamily: {
